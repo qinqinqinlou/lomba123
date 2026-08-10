@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌿 EcoMind - Kesehatan Mental & Lingkungan</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ========== PRELOADER ========== -->
+  <div id="preloader">
+    <div class="preloader-content">
+      <div class="preloader-icon"><i class="fas fa-leaf"></i></div>
+      <div class="preloader-text">EcoMind</div>
+      <div class="preloader-bar"><div class="preloader-progress"></div></div>
+    </div>
+  </div>
+
+  <!-- ========== NAVIGASI ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <div class="logo-icon"><i class="fas fa-leaf"></i></div>
+        <span>Eco<span>Mind</span></span>
+      </a>
+      
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home" class="nav-link active"><i class="fas fa-home"></i> Beranda</a></li>
+        <li><a href="#challenges" class="nav-link"><i class="fas fa-tasks"></i> Tantangan</a></li>
+        <li><a href="#journal" class="nav-link"><i class="fas fa-book"></i> Jurnal</a></li>
+        <li><a href="#chatbot" class="nav-link"><i class="fas fa-robot"></i> Asisten AI</a></li>
+        <li><a href="#dashboard" class="nav-link"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+      </ul>
+      
+      <div class="nav-actions">
+        <button class="btn-theme" id="themeBtn"><i class="fas fa-moon"></i></button>
+        <div class="auth-buttons" id="authButtons">
+          <button class="btn-secondary btn-sm" id="loginBtn"><i class="fas fa-sign-in-alt"></i> Login</button>
+          <button class="btn-primary btn-sm" id="registerBtn"><i class="fas fa-user-plus"></i> Daftar</button>
+        </div>
+        <div class="user-profile" id="userProfile" style="display:none;">
+          <span id="userNameDisplay">User</span>
+          <div class="user-avatar" id="userAvatar">
+            <i class="fas fa-user"></i>
+            <div class="user-dropdown">
+              <a href="#" id="profileMenu"><i class="fas fa-user-cog"></i> Profil</a>
+              <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+          </div>
+        </div>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HOME ========== -->
+  <section id="home" class="section home-section">
+    <div class="hero" data-aos="fade-up">
+      <div class="hero-container">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <i class="fas fa-heart" style="color:#ff6b6b;"></i>
+            <span>#MindfulLiving</span>
+          </div>
+          <h1>Kesehatan Mental &amp; <span class="gradient-text">Lingkungan</span> dalam Satu Platform</h1>
+          <p>Kelola mood, selesaikan tantangan hijau, dan dapatkan rekomendasi dari asisten AI untuk hidup lebih tenang dan ramah lingkungan.</p>
+          <div class="hero-stats-mini">
+            <div><span id="heroPoints">0</span> Poin Ketenangan</div>
+            <div><span id="heroChallenges">0</span> Tantangan Selesai</div>
+          </div>
+          <div class="hero-buttons">
+            <a href="#challenges" class="btn-primary btn-large"><i class="fas fa-play"></i> Mulai Sekarang</a>
+            <a href="#chatbot" class="btn-secondary btn-large"><i class="fas fa-robot"></i> Chat AI</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="air-quality-card" id="airQualityCard">
+            <h4><i class="fas fa-wind"></i> Kualitas Udara</h4>
+            <div class="aqi-display">
+              <span class="aqi-value" id="aqiValue">--</span>
+              <span class="aqi-label" id="aqiLabel">Memuat...</span>
+            </div>
+            <div class="aqi-detail">
+              <span id="aqiLocation">📍 Mendeteksi lokasi...</span>
+              <span id="aqiTime">🕐 --</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TANTANGAN ========== -->
+  <section id="challenges" class="section challenges-section">
+    <div class="section-header" data-aos="fade-right">
+      <div>
+        <span class="section-tag">Tantangan</span>
+        <h2><i class="fas fa-tasks"></i> Green Challenge Harian</h2>
+        <p class="subtitle">Pilih tantangan dan dapatkan poin ketenangan!</p>
+      </div>
+      <div class="challenge-points">
+        <i class="fas fa-star" style="color:#ffd700;"></i>
+        <span id="totalPoints">0</span> Poin
+      </div>
+    </div>
+
+    <div class="challenges-grid" id="challengesGrid" data-aos="fade-up">
+      <!-- Challenges akan di-render oleh JS -->
+    </div>
+  </section>
+
+  <!-- ========== JURNAL MOOD ========== -->
+  <section id="journal" class="section journal-section">
+    <div class="section-header" data-aos="fade-right">
+      <div>
+        <span class="section-tag">Jurnal</span>
+        <h2><i class="fas fa-book"></i> Jurnal Mood Harian</h2>
+        <p class="subtitle">Catat perasaan Anda setiap hari</p>
+      </div>
+    </div>
+
+    <div class="journal-container" data-aos="fade-up">
+      <div class="journal-form">
+        <h3>Bagaimana perasaan Anda hari ini?</h3>
+        <div class="mood-selector">
+          <div class="mood-option" data-value="1">😢</div>
+          <div class="mood-option" data-value="2">😟</div>
+          <div class="mood-option" data-value="3">😐</div>
+          <div class="mood-option" data-value="4">😊</div>
+          <div class="mood-option" data-value="5">🤩</div>
+        </div>
+        <div class="mood-label" id="moodLabel">Pilih emosi di atas</div>
+        <input type="hidden" id="moodValue" value="0">
+        
+        <div class="form-group">
+          <label><i class="fas fa-pen"></i> Catatan Singkat</label>
+          <textarea id="journalNote" rows="3" placeholder="Apa yang Anda rasakan hari ini?"></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label><i class="fas fa-leaf"></i> Aktivitas Hijau Hari Ini</label>
+          <select id="greenActivity">
+            <option value="">Pilih aktivitas...</option>
+            <option value="tanam-pohon">🌳 Menanam Pohon</option>
+            <option value="daur-ulang">♻️ Daur Ulang Sampah</option>
+            <option value="hemat-air">💧 Hemat Air</option>
+            <option value="hemat-listrik">💡 Hemat Listrik</option>
+            <option value="sepeda">🚲 Bersepeda</option>
+            <option value="bersih-pantai">🏖️ Bersih Pantai</option>
+            <option value="urban-farming">🌱 Urban Farming</option>
+          </select>
+        </div>
+        
+        <button class="btn-primary" id="saveJournalBtn">
+          <i class="fas fa-save"></i> Simpan Jurnal
+        </button>
+      </div>
+
+      <div class="journal-history">
+        <h3>Riwayat Jurnal</h3>
+        <div id="journalHistory" class="journal-entries">
+          <p style="color:var(--text-light); text-align:center; padding:20px;">Belum ada jurnal. Mulai tulis sekarang!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ASISTEN AI ========== -->
+  <section id="chatbot" class="section chatbot-section">
+    <div class="section-header" data-aos="fade-right">
+      <div>
+        <span class="section-tag">Asisten AI</span>
+        <h2><i class="fas fa-robot"></i> Asisten Ketenangan</h2>
+        <p class="subtitle">Dapatkan rekomendasi aktivitas berdasarkan mood &amp; kondisi lingkungan</p>
+      </div>
+    </div>
+
+    <div class="chatbot-container" data-aos="fade-up">
+      <div class="chatbot-header">
+        <div class="chatbot-avatar"><i class="fas fa-leaf"></i></div>
+        <div>
+          <h3>EcoBot</h3>
+          <span class="chatbot-status"><span class="status-dot"></span> Online</span>
+        </div>
+        <div class="chatbot-actions">
+          <button class="btn-sm btn-secondary" id="clearChatBtn"><i class="fas fa-trash"></i></button>
+        </div>
+      </div>
+      
+      <div class="chat-messages" id="chatMessages">
+        <div class="message bot">
+          <div class="message-avatar"><i class="fas fa-leaf"></i></div>
+          <div class="message-content">
+            <p>Halo! Saya EcoBot, asisten kesehatan mental & lingkungan Anda. 😊</p>
+            <p>Ceritakan perasaan Anda hari ini, atau tanyakan aktivitas yang cocok untuk kondisi cuaca saat ini!</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="chat-input">
+        <input type="text" id="chatInput" placeholder="Tulis pesan... (misal: saya sedang stres)">
+        <button class="btn-primary" id="sendChatBtn"><i class="fas fa-paper-plane"></i></button>
+      </div>
+      <div class="chat-suggestions" id="chatSuggestions">
+        <button class="suggestion-chip" data-text="Saya merasa cemas hari ini">😰 Cemas</button>
+        <button class="suggestion-chip" data-text="Saya butuh relaksasi">🧘 Relaksasi</button>
+        <button class="suggestion-chip" data-text="Aktivitas luar ruangan yang bagus?">🌳 Outdoor</button>
+        <button class="suggestion-chip" data-text="Bagaimana kondisi cuaca hari ini?">⛅ Cuaca</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DASHBOARD ========== -->
+  <section id="dashboard" class="section dashboard-section">
+    <div class="section-header" data-aos="fade-right">
+      <div>
+        <span class="section-tag">Dashboard</span>
+        <h2><i class="fas fa-chart-line"></i> Riwayat Mood &amp; Aktivitas</h2>
+        <p class="subtitle">Pantau perkembangan kesehatan mental & lingkungan Anda</p>
+      </div>
+    </div>
+
+    <div class="dashboard-grid" data-aos="fade-up">
+      <div class="dashboard-card">
+        <h3><i class="fas fa-smile"></i> Tren Mood</h3>
+        <div class="chart-wrapper">
+          <canvas id="moodChart"></canvas>
+        </div>
+      </div>
+      
+      <div class="dashboard-card">
+        <h3><i class="fas fa-leaf"></i> Aktivitas Hijau</h3>
+        <div class="chart-wrapper">
+          <canvas id="activityChart"></canvas>
+        </div>
+      </div>
+      
+      <div class="dashboard-card">
+        <h3><i class="fas fa-star"></i> Poin Ketenangan</h3>
+        <div class="points-display">
+          <div class="points-big" id="dashboardPoints">0</div>
+          <div class="points-detail">
+            <span>🏆 Tantangan: <strong id="dashboardChallenges">0</strong></span>
+            <span>📓 Jurnal: <strong id="dashboardJournals">0</strong></span>
+          </div>
+        </div>
+        <div class="points-progress">
+          <div class="progress-track">
+            <div class="progress-fill" id="pointsProgress" style="width:0%"></div>
+          </div>
+          <span>Level <span id="userLevel">1</span></span>
+        </div>
+      </div>
+      
+      <div class="dashboard-card">
+        <h3><i class="fas fa-calendar"></i> Statistik</h3>
+        <div class="stats-grid-mini">
+          <div class="stat-mini">
+            <span class="stat-mini-number" id="statMoodAvg">-</span>
+            <span class="stat-mini-label">Rata-rata Mood</span>
+          </div>
+          <div class="stat-mini">
+            <span class="stat-mini-number" id="statStreak">0</span>
+            <span class="stat-mini-label">Hari Berturut-turut</span>
+          </div>
+          <div class="stat-mini">
+            <span class="stat-mini-number" id="statTotalActivities">0</span>
+            <span class="stat-mini-label">Total Aktivitas</span>
+          </div>
+          <div class="stat-mini">
+            <span class="stat-mini-number" id="statCo2Saved">0</span>
+            <span class="stat-mini-label">Kg CO₂ Terselamatkan</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MODAL AUTH ========== -->
+  <div id="authModal" class="modal">
+    <div class="modal-content auth-modal">
+      <div class="modal-header">
+        <h2 id="authModalTitle"><i class="fas fa-user-plus"></i> Daftar</h2>
+        <button class="modal-close" id="closeAuthModal">&times;</button>
+      </div>
+      <form id="authForm">
+        <div id="authFields">
+          <div class="form-group" id="nameField">
+            <label><i class="fas fa-user"></i> Nama Lengkap</label>
+            <input type="text" id="regName" placeholder="Nama lengkap" required>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-envelope"></i> Email</label>
+            <input type="email" id="authEmail" placeholder="email@example.com" required>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-lock"></i> Password</label>
+            <input type="password" id="authPassword" placeholder="Minimal 6 karakter" required>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" id="switchAuthBtn">
+            Sudah punya akun? <strong>Login</strong>
+          </button>
+          <button type="submit" class="btn-primary" id="authSubmitBtn">
+            <i class="fas fa-user-plus"></i> Daftar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== TOAST ========== -->
+  <div id="toast" class="toast"></div>
+
+  <!-- ========== SCROLL TOP ========== -->
+  <button id="scrollTop" class="scroll-top"><i class="fas fa-arrow-up"></i></button>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
